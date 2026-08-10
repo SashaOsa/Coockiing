@@ -59,6 +59,7 @@ body {
     justify-content: center;
     z-index: 1000;
     transition: all 3s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
 }
 
 .hero-bg-rotating {
@@ -101,6 +102,7 @@ body {
     position: relative;
     z-index: 2;
     transition: all 3s cubic-bezier(0.4, 0, 0.2, 1);
+    padding: 0 1rem;
 }
 
 .hero-title {
@@ -132,6 +134,8 @@ body {
     align-items: center;
     transition: all 2s cubic-bezier(0.4, 0, 0.2, 1);
     z-index: 2;
+    flex-wrap: wrap;
+    justify-content: center;
 }
 
 .hero-section.hidden .hero-controls {
@@ -149,7 +153,7 @@ body {
 .hero-section.hidden .hero-face-bounce {
     animation: none !important;
     opacity: 0;
-    transition:opacity 1s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: opacity 1s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .hero-orbit {
@@ -402,6 +406,7 @@ body {
     line-height: 1.8;
     margin-bottom: 1rem;
     font-size: 1.5rem;
+    word-break: break-word;
 }
 
 .content-section ul {
@@ -435,6 +440,7 @@ body {
     100% { transform: translate(-50px, 0px); }
 }
 
+/* АДАПТИВНА КАРУСЕЛЬ */
 .carousel {
     display: flex;
     align-items: center;
@@ -443,12 +449,13 @@ body {
     width: 100%;
     margin: 0 auto;
     position: relative;
-    min-height: 800px;
+    min-height: 500px;
 }
 
 .carousel-images {
-    width: 600px;
-    height: 800px;
+    width: 100%;
+    max-width: 600px;
+    height: 500px;
     display: block;
     overflow: hidden;
     position: relative;
@@ -483,12 +490,11 @@ body {
     height: 56px;
     min-width: 56px;
     min-height: 56px;
-    font-size: 3rem;
+    font-size: 2.5rem;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    /* transition: background 0.2s, color 0.2s, box-shadow 0.2s; */
     z-index: 3;
     box-shadow: 0 4px 16px rgba(0,0,0,0.18);
 }
@@ -498,26 +504,27 @@ body {
     color: var(--khaki, #CABA9C);
 }
 
+/* --- АДАПТИВНІСТЬ ДЛЯ ПЛАНШЕТІВ ТА СМАРТФОНІВ --- */
+
 @media (max-width: 1024px) {
     .hero-title {
-        font-size: 5rem;
+        font-size: 4.5rem;
     }
     .hero-subtitle {
-        font-size: 3rem;
+        font-size: 2.8rem;
     }
 
     .hero-face-bounce {
-        right: 32px;
-        bottom: 32px;
-        width: 196px;
-        height: 196px;
-        transform: rotate(90deg) rotateX(180deg);
+        right: 16px;
+        bottom: 16px;
+        width: 140px;
+        height: 140px;
     }
 
     .content-wrapper {
-        max-width: 800px;
-        padding: 2rem;
-        width: 80%;
+        max-width: 100%;
+        padding: 1.5rem;
+        width: 100%;
     }
 
     .content-section {
@@ -528,45 +535,132 @@ body {
 
     .content-section h2 {
         margin-bottom: 1rem;
-        font-size: 1.7rem;
+        font-size: 1.8rem;
     }
 
     .content-section p {
-        line-height: 1.2;
-        margin-bottom: 0.7rem;
-        font-size: 1rem;
+        line-height: 1.5;
+        margin-bottom: 0.8rem;
+        font-size: 1.2rem;
     }
 
     #floating-image-wrapper {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100px;
-        height: 100px;
+        width: 150px;
+        height: 150px;
+        opacity: 0.3;
     }
 
-    #floating-image {
-        width: 100%;
-        height: 100%;
-        transition: transform 0.8s ease;
+    /* Зменшуємо орбіту під планшети */
+    .hero-orbit-0 { transform: rotate(0deg) translateY(-280px) rotate(0deg); width: 64px; height: 64px; }
+    .hero-orbit-30 { transform: rotate(30deg) translateY(-280px) rotate(0deg); }
+    .hero-orbit-60 { transform: rotate(60deg) translateY(-280px) rotate(0deg); }
+    .hero-orbit-90 { transform: rotate(90deg) translateY(-280px) rotate(0deg); }
+    .hero-orbit-120 { transform: rotate(120deg) translateY(-280px) rotate(0deg); width: 64px; height: 64px; }
+    .hero-orbit-150 { transform: rotate(150deg) translateY(-280px) rotate(0deg); }
+    .hero-orbit-180 { transform: rotate(180deg) translateY(-280px) rotate(0deg); }
+    .hero-orbit-210 { transform: rotate(210deg) translateY(-280px) rotate(0deg); }
+    .hero-orbit-240 { transform: rotate(240deg) translateY(-280px) rotate(0deg); }
+    .hero-orbit-270 { transform: rotate(270deg) translateY(-280px) rotate(0deg); }
+    .hero-orbit-300 { transform: rotate(300deg) translateY(-280px) rotate(0deg); }
+    .hero-orbit-330 { transform: rotate(330deg) translateY(-280px) rotate(0deg); }
+}
+
+@media (max-width: 600px) {
+    .hero-title {
+        font-size: 2.8rem;
+    }
+    
+    .hero-subtitle {
+        font-size: 2rem;
+        margin-bottom: 1.5rem;
     }
 
-    @keyframes float {
-        0%   { transform: translate(10px, 0px); }
-        50%  { transform: translate(-10px, 0px); }
-        100% { transform: translate(10px, 0px); }
+    .hero-controls {
+        bottom: 40px;
+        width: 90%;
     }
 
-    .hero-orbit-0 { transform: rotate(0deg) translateY(-400px) rotate(0deg); width: 96px; height: 96px; }
-    .hero-orbit-30 { transform: rotate(30deg) translateY(-400px) rotate(0deg); }
-    .hero-orbit-60 { transform: rotate(60deg) translateY(-400px) rotate(0deg); }
-    .hero-orbit-90 { transform: rotate(90deg) translateY(-400px) rotate(0deg); }
-    .hero-orbit-120 { transform: rotate(120deg) translateY(-400px) rotate(0deg); width: 96px; height: 96px; }
-    .hero-orbit-150 { transform: rotate(150deg) translateY(-400px) rotate(0deg); }
-    .hero-orbit-180 { transform: rotate(180deg) translateY(-400px) rotate(0deg); }
-    .hero-orbit-210 { transform: rotate(210deg) translateY(-400px) rotate(0deg); }
-    .hero-orbit-240 { transform: rotate(240deg) translateY(-400px) rotate(0deg); }
-    .hero-orbit-270 { transform: rotate(270deg) translateY(-400px) rotate(0deg); }
-    .hero-orbit-300 { transform: rotate(300deg) translateY(-400px) rotate(0deg); }
-    .hero-orbit-330 { transform: rotate(330deg) translateY(-400px) rotate(0deg); }
+    .hero-face-bounce {
+        width: 90px;
+        height: 90px;
+        right: 8px;
+        bottom: 8px;
+        opacity: 0.6;
+    }
+
+    /* Адаптируємо орбіту під малі екрани смартфонів */
+    .hero-orbit {
+        width: 200px;
+        height: 200px;
+        margin-left: -100px;
+        margin-top: -100px;
+    }
+
+    .hero-orbit-img {
+        width: 36px !important;
+        height: 36px !important;
+    }
+
+    .hero-orbit-0 { transform: rotate(0deg) translateY(-160px) rotate(0deg); }
+    .hero-orbit-30 { transform: rotate(30deg) translateY(-160px) rotate(0deg); }
+    .hero-orbit-60 { transform: rotate(60deg) translateY(-160px) rotate(0deg); }
+    .hero-orbit-90 { transform: rotate(90deg) translateY(-160px) rotate(0deg); }
+    .hero-orbit-120 { transform: rotate(120deg) translateY(-160px) rotate(0deg); }
+    .hero-orbit-150 { transform: rotate(150deg) translateY(-160px) rotate(0deg); }
+    .hero-orbit-180 { transform: rotate(180deg) translateY(-160px) rotate(0deg); }
+    .hero-orbit-210 { transform: rotate(210deg) translateY(-160px) rotate(0deg); }
+    .hero-orbit-240 { transform: rotate(240deg) translateY(-160px) rotate(0deg); }
+    .hero-orbit-270 { transform: rotate(270deg) translateY(-160px) rotate(0deg); }
+    .hero-orbit-300 { transform: rotate(300deg) translateY(-160px) rotate(0deg); }
+    .hero-orbit-330 { transform: rotate(330deg) translateY(-160px) rotate(0deg); }
+
+    .main-controls {
+        top: 10px;
+        right: 10px;
+        gap: 4px;
+    }
+
+    .control-button {
+        padding: 6px 8px;
+        font-size: 11px;
+    }
+
+    .content-wrapper {
+        padding: 0.8rem;
+    }
+
+    .content-section {
+        padding: 1.2rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .content-section h2 {
+        font-size: 1.5rem;
+    }
+
+    .content-section p {
+        font-size: 1.05rem;
+        line-height: 1.6;
+    }
+
+    .carousel {
+        min-height: 350px;
+        gap: 8px;
+    }
+
+    .carousel-images {
+        height: 350px;
+    }
+
+    .carousel-btn {
+        width: 40px;
+        height: 40px;
+        min-width: 40px;
+        min-height: 40px;
+        font-size: 1.8rem;
+    }
+
+    #floating-image-wrapper {
+        display: none; /* Приховуємо плаваюче обличчя на смартфонах, щоб не заважало читати */
+    }
 }
